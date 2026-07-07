@@ -1,0 +1,54 @@
+# AbuKaram01 — Personal Link-in-Bio Page
+
+A self-hosted, dependency-free alternative to Linktree. No third-party platform, no shifting terms of service, no ads — just a static page I fully own and control.
+
+**Live sites:**
+* [GitHub Pages](https://abukaram01.github.io)
+* [Codeberg Pages](https://abukaram01.codeberg.page)
+
+---
+
+## Why this exists
+
+I used to point people to a Linktree. It worked, but it meant my front door — the one link I hand out everywhere — was sitting behind a company whose free-tier limits, pricing, and policies I don't control and can't predict.
+
+So I replaced it with a page I own outright: a plain static site, hosted on [GitHub Pages](https://pages.github.com) and [Codeberg Pages](https://codeberg.org), that I can edit, move, or rebuild at any time without asking anyone's permission.
+
+---
+
+## What "independent" actually means here
+
+It's not just about not using Linktree. The page is built so it doesn't quietly depend on anyone else either:
+
+- **Zero external dependencies** — the icons are inlined SVGs and the font is self-hosted in this repo. No Google Fonts, no Font Awesome CDN. If every third-party service I use went down tomorrow, this page wouldn't notice.
+- **Zero JavaScript** — nothing to execute, nothing to break, nothing to exploit.
+- **Optimized assets** — the profile photo is served as compressed WebP/JPEG (~20x smaller than the original), so the page stays fast without relying on an image CDN.
+- **Verified links** — the Mastodon link uses `rel="me"` so it appears as a verified link on my Mastodon profile.
+
+---
+
+## Project structure
+
+```
+.
+├── index.html
+├── LICENSE
+├── README.md
+└── assets/
+    ├── css/
+    │   └── style.css
+    ├── fonts/
+    │   ├── inter-400.woff2
+    │   └── inter-700.woff2
+    └── img/
+        ├── apple-touch-icon.png
+        ├── avatar.jpg
+        ├── avatar.webp
+        └── icon-512.png
+```
+
+---
+
+## License
+
+[MIT](LICENSE) — feel free to fork this as a starting point for your own independent link-in-bio page.
