@@ -221,16 +221,6 @@ body {
     transform: translateX(4px);
 }
 
-/* Footer credit line */
-.footer {
-    text-align: center;
-    margin-top: 2rem;
-    color: rgba(255,255,255,0.6);
-    font-size: 0.75rem;
-}
-
-.footer svg { width: 0.85rem; height: 0.85rem; fill: #fb7185; vertical-align: -1px; }
-
 /* Accessibility: kill animations/transitions for users who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
