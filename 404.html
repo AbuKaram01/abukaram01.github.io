@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<!--
+  Copyright (c) 2026 AbuKaram01
+  Licensed under the MIT License.
+  See the LICENSE file in the project root for full license details.
+-->
+
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Same Content Security Policy as index.html: same-origin CSS/fonts/images only, no scripts -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+
+    <title>Page not found — Muhammed Hassan</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#667eea" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👨‍💻</text></svg>">
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+
+    <!-- Root-relative path: a 404 can be served from any URL depth, so relative paths would break -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+    <!-- Icon sprite: only the arrow is needed on this page -->
+    <svg class="sprite" aria-hidden="true">
+        <symbol id="icon-arrow" viewBox="0 0 512 512"><path d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></symbol>
+    </svg>
+
+    <main class="container">
+        <header class="profile">
+            <h1 class="name">Page not found</h1>
+            <p class="title">The page you're looking for doesn't exist or has moved.</p>
+        </header>
+
+        <nav class="links-list" aria-label="Navigation">
+            <a href="/" class="link-card">
+                <div class="link-content">
+                    <h2 class="link-title">Back to home</h2>
+                    <p class="link-desc">Muhammed Hassan — links and contact</p>
+                </div>
+                <span class="link-arrow"><svg aria-hidden="true"><use href="#icon-arrow"></use></svg></span>
+            </a>
+        </nav>
+    </main>
+
+</body>
+</html>

@@ -1,20 +1,24 @@
+<!DOCTYPE html>
 <!--
   Copyright (c) 2026 AbuKaram01
   Licensed under the MIT License.
   See the LICENSE file in the project root for full license details.
 -->
 
-<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <!-- Content Security Policy: enforces the "no JavaScript, no external requests" design. Only same-origin CSS/fonts/images (plus the inline SVG favicon) may load -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+
     <!-- Primary meta: page title, description, and search-engine directives -->
-    <title>Muhammed Hassan — Self-Taught Developer</title>
-    <meta name="description" content="Self-taught developer building Linux CLI tools & desktop apps, AI systems (RAG, machine translation), and security tooling — encryption, steganography, hardening. Open source.">
+    <title>Muhammed Hassan — Open Source Developer</title>
+    <meta name="description" content="Developer building Linux CLI tools & desktop apps, AI systems (RAG, machine translation), and security tooling — encryption, steganography, hardening. Open source.">
     <meta name="author" content="Muhammed Hassan">
-    <meta name="theme-color" content="#667eea">
+    <meta name="theme-color" content="#667eea" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
     <meta name="robots" content="index, follow">
 
     <link rel="canonical" href="https://abukaram01.codeberg.page/">
@@ -22,14 +26,18 @@
     <!-- Open Graph tags: control how the link preview looks when shared (Discord, LinkedIn, WhatsApp, etc.) -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://abukaram01.codeberg.page/">
-    <meta property="og:title" content="Muhammed Hassan — Self-Taught Developer">
+    <meta property="og:title" content="Muhammed Hassan — Open Source Developer">
     <meta property="og:description" content="Linux CLI tools, desktop apps, AI systems (RAG, translation), and security tooling — built and shared in the open.">
-    <meta property="og:image" content="https://abukaram01.codeberg.page/assets/img/icon-512.png">
+    <meta property="og:image" content="https://abukaram01.codeberg.page/assets/img/og-image.jpg">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+    <meta property="og:image:alt" content="Illustrated portrait of Muhammed Hassan">
 
     <!-- Twitter/X card preview tags -->
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Muhammed Hassan — Self-Taught Developer">
-    <meta name="twitter:image" content="https://abukaram01.codeberg.page/assets/img/icon-512.png">
+    <meta name="twitter:title" content="Muhammed Hassan — Open Source Developer">
+    <meta name="twitter:image" content="https://abukaram01.codeberg.page/assets/img/og-image.jpg">
+    <meta name="twitter:image:alt" content="Illustrated portrait of Muhammed Hassan">
 
     <!-- Favicon: inline SVG emoji avoids an extra network request; apple-touch-icon covers iOS home-screen bookmarks -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👨‍💻</text></svg>">
@@ -41,7 +49,7 @@
 <body>
 
     <!-- Icon sprite: icons reused more than once (GitHub, email, arrow) are defined here a single time and referenced below via <use>, instead of repeating the same SVG path markup on every card -->
-    <svg style="display:none" aria-hidden="true">
+    <svg class="sprite" aria-hidden="true">
         <symbol id="icon-github" viewBox="0 0 512 512"><path d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"/></symbol>
         <symbol id="icon-email" viewBox="0 0 512 512"><path d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></symbol>
         <symbol id="icon-arrow" viewBox="0 0 512 512"><path d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></symbol>
@@ -63,7 +71,7 @@
             </div>
             <h1 class="name">Muhammed Hassan</h1>
             <p class="username">@AbuKaram01</p>
-            <p class="title">CLI Tools • Desktop Apps • AI Systems • Security — Open Source</p>
+            <p class="title">CLI&nbsp;Tools • Desktop&nbsp;Apps • AI&nbsp;Systems • Security — Open&nbsp;Source</p>
 
             <!-- Compact circular icons: fastest path to the most-used profile (GitHub) and direct email -->
             <nav class="socials" aria-label="Social links">
@@ -87,9 +95,8 @@
             <a href="https://github.com/AbuKaram01"
                class="link-card"
                target="_blank"
-               rel="noopener noreferrer"
-               aria-label="GitHub profile">
-                <div class="link-icon" style="background: #e0e7ff; color: #4f46e5;">
+               rel="noopener noreferrer">
+                <div class="link-icon link-icon--github">
                     <svg aria-hidden="true"><use href="#icon-github"></use></svg>
                 </div>
                 <div class="link-content">
@@ -102,9 +109,8 @@
             <a href="https://mastodon.social/@AbuKaram01"
                class="link-card"
                target="_blank"
-               rel="me noopener noreferrer"
-               aria-label="Mastodon profile">
-                <div class="link-icon" style="background: #ede9fe; color: #7c3aed;">
+               rel="me noopener noreferrer">
+                <div class="link-icon link-icon--mastodon">
                     <svg viewBox="0 0 448 512" aria-hidden="true"><path d="M433 179.1c0-97.2-63.7-125.7-63.7-125.7-62.5-28.7-228.6-28.4-290.5 0 0 0-63.7 28.5-63.7 125.7 0 115.7-6.6 259.4 105.6 289.1 40.5 10.7 75.3 13 103.3 11.4 50.8-2.8 79.3-18.1 79.3-18.1l-1.7-36.9s-36.3 11.4-77.1 10.1c-40.4-1.4-83-4.4-89.6-54-.6-4.6-.9-9.3-.9-13.9 85.6 20.9 158.7 9.1 178.7 6.7 56.1-6.7 105-41.3 111.2-72.9 9.8-49.8 9-121.5 9-121.5zM357.9 304.3l-46.6 0 0-114.2c0-49.7-64-51.6-64 6.9l0 62.5-46.3 0 0-62.5c0-58.5-64-56.6-64-6.9l0 114.2-46.7 0c0-122.1-5.2-147.9 18.4-175 25.9-28.9 79.8-30.8 103.8 6.1l11.6 19.5 11.6-19.5c24.1-37.1 78.1-34.8 103.8-6.1 23.7 27.3 18.4 53 18.4 175l0 0z"/></svg>
                 </div>
                 <div class="link-content">
@@ -117,9 +123,8 @@
             <a href="https://pixelfed.social/AbuKaram01"
                class="link-card"
                target="_blank"
-               rel="noopener noreferrer"
-               aria-label="Pixelfed profile">
-                <div class="link-icon" style="background: #fce7f3; color: #db2777;">
+               rel="noopener noreferrer">
+                <div class="link-icon link-icon--pixelfed">
                     <svg viewBox="0 0 512 512" aria-hidden="true"><path d="M256 0a256 256 0 1 1 0 512 256 256 0 1 1 0-512zM235.7 311.9l47 0c44.2 0 80.1-34.9 80.1-78s-35.9-78-80.1-78l-67.8 0c-25.5 0-46.2 20.1-46.2 45l0 175.1 67-64.1z"/></svg>
                 </div>
                 <div class="link-content">
@@ -130,9 +135,8 @@
             </a>
 
             <a href="mailto:abukaram01@proton.me"
-               class="link-card"
-               aria-label="Send email">
-                <div class="link-icon" style="background: #d1fae5; color: #059669;">
+               class="link-card">
+                <div class="link-icon link-icon--email">
                     <svg aria-hidden="true"><use href="#icon-email"></use></svg>
                 </div>
                 <div class="link-content">

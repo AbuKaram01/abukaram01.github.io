@@ -31,6 +31,8 @@ It's not just about not using Linktree. The page is built so it doesn't quietly 
 
 ```
 .
+├── .nojekyll
+├── 404.html
 ├── index.html
 ├── LICENSE
 ├── README.md
@@ -44,7 +46,7 @@ It's not just about not using Linktree. The page is built so it doesn't quietly 
         ├── apple-touch-icon.png
         ├── avatar.jpg
         ├── avatar.webp
-        └── icon-512.png
+        └── og-image.jpg
 ```
 
 ---

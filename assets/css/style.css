@@ -28,6 +28,7 @@
     --text: #1f2937;
     --text-muted: #4b5563;
     --shadow: 0 10px 30px rgba(0,0,0,0.15);
+    color-scheme: light dark;
 }
 
 /* Dark mode overrides — applied automatically based on the OS/browser preference, no toggle needed */
@@ -45,11 +46,15 @@
 /* Reset default browser spacing so layout is fully controlled below */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
+/* Hidden SVG icon sprite (referenced via <use>) */
+.sprite { display: none; }
+
 /* Page shell — centers the card both vertically and horizontally on any screen size */
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     background: var(--bg);
     min-height: 100vh;
+    min-height: 100dvh; /* mobile browsers: excludes the collapsible address bar */
     display: flex;
     align-items: center;
     justify-content: center;
@@ -71,7 +76,6 @@ body {
 
 /* Circular avatar frame with a soft border and drop shadow */
 .avatar-wrapper {
-    position: relative;
     width: 7rem;
     height: 7rem;
     margin: 0 auto 1rem;
@@ -104,6 +108,7 @@ body {
 .title {
     color: rgba(255,255,255,0.95);
     font-size: 0.875rem;
+    text-wrap: balance; /* avoids a lone word on the last line on narrow screens */
 }
 
 /* Row of compact circular icon buttons for quick-access profiles */
@@ -124,13 +129,13 @@ body {
     justify-content: center;
     color: white;
     text-decoration: none;
-    transition: all 0.3s ease;
+    transition: transform 0.3s ease, background-color 0.3s ease;
     border: 1px solid rgba(255,255,255,0.1);
 }
 
 .social-link svg { width: 1.1rem; height: 1.1rem; fill: currentColor; }
 
-.social-link:hover, .social-link:focus {
+.social-link:hover, .social-link:focus-visible {
     background: rgba(255,255,255,0.3);
     transform: translateY(-2px);
     outline: 2px solid rgba(255,255,255,0.5);
@@ -153,7 +158,7 @@ body {
     border-radius: 0.75rem;
     text-decoration: none;
     color: var(--text);
-    transition: all 0.3s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
     border: 1px solid var(--card-border);
     position: relative;
     overflow: hidden;
@@ -169,11 +174,11 @@ body {
     transition: transform 0.6s;
 }
 
-.link-card:hover::before, .link-card:focus::before {
+.link-card:hover::before, .link-card:focus-visible::before {
     transform: translateX(100%);
 }
 
-.link-card:hover, .link-card:focus {
+.link-card:hover, .link-card:focus-visible {
     transform: translateY(-3px);
     box-shadow: var(--shadow);
     outline: 2px solid rgba(255, 255, 255, 0.6);
@@ -187,11 +192,16 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.25rem;
     flex-shrink: 0;
 }
 
 .link-icon svg { width: 1.35rem; height: 1.35rem; fill: currentColor; }
+
+/* Per-brand icon chip colors */
+.link-icon--github   { background: #e0e7ff; color: #4f46e5; }
+.link-icon--mastodon { background: #ede9fe; color: #7c3aed; }
+.link-icon--pixelfed { background: #fce7f3; color: #db2777; }
+.link-icon--email    { background: #d1fae5; color: #059669; }
 
 .link-content {
     flex: 1;
