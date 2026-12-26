@@ -2,9 +2,7 @@
 
 A lightweight, dependency-free alternative to Linktree. No JavaScript, no trackers, no ads — just a static page whose code and content I fully own and control.
 
-**Live sites:**
-* [GitHub Pages](https://abukaram01.github.io)
-* [Codeberg Pages](https://abukaram01.codeberg.page)
+**Live sites:** [GitHub Pages](https://abukaram01.github.io) / [Codeberg Pages](https://abukaram01.codeberg.page)
 
 ---
 
@@ -24,30 +22,6 @@ It's not just about not using Linktree. The page is built so it doesn't quietly 
 - **Zero JavaScript** — nothing to execute, nothing to break, nothing to exploit.
 - **Optimized assets** — the profile photo is served as compressed WebP/JPEG (roughly 10x smaller than the original), so the page stays fast without relying on an image CDN.
 - **Verified links** — the Mastodon link uses `rel="me"` so it appears as a verified link on my Mastodon profile.
-
----
-
-## Project structure
-
-```
-.
-├── .nojekyll
-├── 404.html
-├── index.html
-├── LICENSE
-├── README.md
-└── assets/
-    ├── css/
-    │   └── style.css
-    ├── fonts/
-    │   ├── inter-400.woff2
-    │   └── inter-700.woff2
-    └── img/
-        ├── apple-touch-icon.png
-        ├── avatar.jpg
-        ├── avatar.webp
-        └── og-image.jpg
-```
 
 ---
 
